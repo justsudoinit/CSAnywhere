@@ -3,7 +3,23 @@ h1, h2, h3, h4, h5, h6, p, a, li, td, th {
     font-weight: 200;
 }
 
-* {
-    margin-left: auto;
-    margin-right: auto;
+html {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #2873ff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+}
+
+a {
+    text-decoration: none;
+}
+
+header h1, header a {
+    color: white;
 }
