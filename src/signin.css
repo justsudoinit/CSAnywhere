@@ -30,5 +30,32 @@ main {
 }
 
 main * {
-    margin: 5px;
+    margin: 10px;
+}
+
+main button, main input {
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+main button {
+    color: white;
+}
+
+button {
+    background-color: #2873ff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+input {
+    background-color: #deebff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+main button:hover, main input:focus {
+    transform: perspective(600px) scale(1.05) rotateY(360deg);
 }
