@@ -1,0 +1,56 @@
+h1, h2, h3, h4, h5, h6, p, a, li, td, th, div {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 200;
+}
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: clip;
+}
+
+.bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+button {
+    background-color: #2873ff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+    color: white;
+}
+
+input {
+    background-color: #deebff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+button:hover, input:focus {
+    transform: perspective(600px) scale(1.05) rotateY(360deg);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 4fr));
+    padding: 20px;
+    gap: 5px;
+    width: 50vw;
+    height: 50vh;
+}
+
+.grid-item {
+    background-color: #2873ff;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
