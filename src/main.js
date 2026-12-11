@@ -1,12 +1,15 @@
 let appcont = [
     `
-    <h1>CSAnywhere</h1>
-    <p>About this app.</p>
-    `,
+    <h1>About CSAnywhere</h1>
+    <pre>Definition: The power of working like a pro on any device that supports web technology.</pre>
+    <hr>
+    <h3>Here is how to use CSAnywhere, it is easy!</h3>
+    <p>1. Sign in with your profile file. Any file extension is supported, it only needs the correct file format.</p>
+    <p>2. Click on the app you want to launch.</p>
+    <p>3. Enjoy the app!</p>
+    <h3>Yes, I know its very simple and looks like its useless, but if you are a power user, you dont need to do complex things to do your power-user things on your already power-user CSAnywhere install.</h3>
+    <p>Thats all you need to know, enjoy!</p>
     `
-    <h1>CSAnywhere2</h1>
-    <p>About this app too.</p>
-    `,
 ];
 
 const profileInput = document.getElementById("profile-input");
