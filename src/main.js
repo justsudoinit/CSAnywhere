@@ -32,10 +32,12 @@ let appcont = [
     `
 ];
 
-const profileInput = document.getElementById("profile-input");
-const signinButton = document.getElementById("signin-button");
+let elements = [
+    document.getElementById("profile-input"),
+    document.getElementById("signin-button"),
+];
 
-const SPLASH_MS = 1100;
+const SPLASH_MS = 2500;
 const DESPLASH_MS = 800;
 
 let splashEl = null;
@@ -141,8 +143,9 @@ function closeApp() {
 }
 
 document.addEventListener("click", (e) => {
-    if (signinButton && e.target === signinButton) {
-        window.location.href = "./home.html";
+    if (elements[1] && e.target === elements[1]) {
+        let file = elements[0].files[0];
+        if (file) { window.location.href = "./home.html"; };
         return;
     }
 
