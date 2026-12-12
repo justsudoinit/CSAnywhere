@@ -29,6 +29,77 @@ let appcont = [
         <div class="grid-item">TEST APP GRID ITEM 5</div>
         <div class="grid-item">TEST APP GRID ITEM 6</div>
     </div>
+    `,
+    `
+    <h1>Calculator</h1>
+    <p>Use the calculator below to perform basic arithmetic operations.</p>
+    <input type="text" id="calc-input" placeholder="Enter expression" />
+    <button type="button" id="calc-eval">Evaluate</button>
+    <p id="calc-result"></p>
+
+    <script>
+        document.getElementById('calc-eval').addEventListener('click', function() {
+            const raw = document.getElementById('calc-input').value.replace(/\\s+/g, '');
+            const resultEl = document.getElementById('calc-result');
+
+            if (!raw || !/^[0-9+\\-*/().]+$/.test(raw)) {
+                resultEl.textContent = 'Error: Invalid expression';
+                return;
+            }
+
+            try {
+                const tokens = raw.match(/(\\d+\\.?\\d*|\\.\\d+|[+\\-*/()])/g);
+                let pos = 0;
+
+                function parseExpr() {
+                    let left = parseTerm();
+                    while (tokens[pos] === '+' || tokens[pos] === '-') {
+                        const op = tokens[pos++];
+                        const right = parseTerm();
+                        left = op === '+' ? left + right : left - right;
+                    }
+                    return left;
+                }
+
+                function parseTerm() {
+                    let left = parseFactor();
+                    while (tokens[pos] === '*' || tokens[pos] === '/') {
+                        const op = tokens[pos++];
+                        const right = parseFactor();
+                        if (op === '/' && right === 0) throw new Error();
+                        left = op === '*' ? left * right : left / right;
+                    }
+                    return left;
+                }
+
+                function parseFactor() {
+                    if (tokens[pos] === '+') {
+                        pos++;
+                        return parseFactor();
+                    }
+                    if (tokens[pos] === '-') {
+                        pos++;
+                        return -parseFactor();
+                    }
+                    if (tokens[pos] === '(') {
+                        pos++;
+                        const val = parseExpr();
+                        if (tokens[pos++] !== ')') throw new Error();
+                        return val;
+                    }
+                    const num = parseFloat(tokens[pos++]);
+                    if (isNaN(num)) throw new Error();
+                    return num;
+                }
+
+                const res = parseExpr();
+                if (pos !== tokens.length || !Number.isFinite(res)) throw new Error();
+                resultEl.textContent = 'Result: ' + res;
+            } catch (e) {
+                resultEl.textContent = 'Error: Invalid expression';
+            }
+        });
+    <\/script>
     `
 ];
 
@@ -123,6 +194,14 @@ function launchApp(index) {
     setTimeout(() => {
         ensureAppView();
         appContentEl.innerHTML = html;
+
+        appContentEl.querySelectorAll("script").forEach((oldScript) => {
+            const newScript = document.createElement("script");
+            Array.from(oldScript.attributes).forEach((attr) => newScript.setAttribute(attr.name, attr.value));
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
         hideSplash();
         appViewEl.classList.add("show");
         launching = false;
