@@ -1,0 +1,61 @@
+h1, h2, h3, h4, h5, h6, p, a, li, td, th {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 200;
+}
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: clip;
+}
+
+.bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+main {
+    margin: 30px;
+    background-color: white;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    width: 75vw;
+    height: 70vh;
+}
+
+main * {
+    margin: 10px;
+}
+
+main button, main input {
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}
+
+main button {
+    color: white;
+}
+
+button {
+    background-color: #2873ff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+input {
+    background-color: #deebff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+main button:hover, main input:focus {
+    transform: perspective(600px) scale(1.05) rotateY(360deg);
+}

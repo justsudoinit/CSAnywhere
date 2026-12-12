@@ -1,0 +1,215 @@
+h1, h2, h3, h4, h5, h6, p, a, li, td, th, div {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 200;
+}
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: clip;
+}
+
+.bg {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+button {
+    background-color: #2873ff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+    color: white;
+}
+
+input {
+    background-color: #deebff;
+    padding: 10px;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    border: none;
+}
+
+button:hover, input:focus {
+    transform: perspective(600px) scale(1.05) rotateY(360deg);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 4fr));
+    padding: 20px;
+    gap: 5px;
+    width: 50vw;
+    height: 50vh;
+}
+
+.grid-item {
+    background-color: #2873ff;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    cursor: pointer;
+}
+
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: #2873ff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.splash.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.splash.show {
+    animation: splash-screen-in 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.splash-name {
+    position: absolute;
+    left: 40px;
+    bottom: 40px;
+    font-size: 32px;
+    font-weight: 200;
+    color: white;
+}
+
+.splash-loading {
+    position: absolute;
+    right: 40px;
+    bottom: 56px;
+    display: flex;
+    gap: 6px;
+}
+
+.splash-loading span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: white;
+    animation: loading-dot 1s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.splash-loading span:nth-child(2) {
+    background-color: #deebff;
+    animation-delay: 0.15s;
+}
+
+.splash-loading span:nth-child(3) {
+    background-color: white;
+    animation-delay: 0.3s;
+}
+
+@keyframes splash-screen-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes loading-dot {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+
+    30% {
+        transform: translateY(-8px);
+        opacity: 1;
+    }
+}
+
+.app-view {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: white;
+    color: #111111;
+    overflow: auto;
+    display: none;
+}
+
+.app-view.show {
+    display: block;
+    animation: app-view-in 0.3s ease;
+}
+
+@keyframes app-view-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.app-content {
+    padding: 72px 40px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.app-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    box-shadow: none;
+    color: rgba(0, 0, 0, 0.54);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-close:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+    color: #202124;
+    transform: none;
+}
+
+.app-close:active {
+    background-color: rgba(0, 0, 0, 0.16);
+    color: #202124;
+}
+
+button:hover, input:focus, .grid-item:hover {
+    transform: perspective(600px) scale(1.05) rotateY(360deg);
+}
+
+button, input, .grid-item {
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+}

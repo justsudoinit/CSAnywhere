@@ -100,6 +100,9 @@ let appcont = [
             }
         });
     <\/script>
+    `,
+    `
+    <iframe src="https://puginarug.com/" width="900" height="700"></iframe>
     `
 ];
 
