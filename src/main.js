@@ -9,6 +9,26 @@ let appcont = [
     <p>3. Enjoy the app!</p>
     <h3>Yes, I know its very simple and looks like its useless, but if you are a power user, you dont need to do complex things to do your power-user things on your already power-user CSAnywhere install.</h3>
     <p>Thats all you need to know, enjoy!</p>
+    `,
+    `
+    <h1>TEST APP H1</h1>
+    <h2>TEST APP H2</h2>
+    <h3>TEST APP H3</h3>
+    <h4>TEST APP H4</h4>
+    <h5>TEST APP H5</h5>
+    <h6>TEST APP H6</h6>
+    <p>TEST APP P</p>
+    <pre>TEST APP PRE</pre>
+    <button>TEST APP BUTTON</button>
+    <input type="text" placeholder="TEST APP INPUT"/>
+    <div class="grid">
+        <div class="grid-item">TEST APP GRID ITEM 1</div>
+        <div class="grid-item">TEST APP GRID ITEM 2</div>
+        <div class="grid-item">TEST APP GRID ITEM 3</div>
+        <div class="grid-item">TEST APP GRID ITEM 4</div>
+        <div class="grid-item">TEST APP GRID ITEM 5</div>
+        <div class="grid-item">TEST APP GRID ITEM 6</div>
+    </div>
     `
 ];
 
